@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Review – Films, Shopping &amp; Comparatives</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- Optional confetti library: the page still works if it fails to load -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+/* ===== 1. VARIABLES (white background) ===== */
+:root{--ink:#1f2748;--mute:#5d6688;--line:#e4e8f5;
+  --c1:#3b6cf0;--c2:#e8730f;--c3:#17a673;--c4:#e8467a;--c5:#8453f2;--c6:#0f9ac0;
+  --good:#17a673;--bad:#e04848;--okbg:#e6f8f0;--badbg:#fdeaea;--shadow:0 8px 24px rgba(40,60,140,.12)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:600 17px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.15}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:12px 14px 80px}
+
+/* ===== 2. ANIMATED BACKGROUND OBJECTS ===== */
+.fl span{position:fixed;bottom:-60px;z-index:0;pointer-events:none;opacity:.4;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-125vh) rotate(360deg)}}
+.marquee{overflow:hidden;margin-top:6px;white-space:nowrap}
+.marquee div{display:inline-block;font-size:2rem;animation:slide 30s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.bob{display:inline-block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(8deg)}}
+.clap{display:inline-block;transform-origin:left bottom;animation:clap 1.8s infinite}
+@keyframes clap{0%,55%,100%{transform:rotate(0)}65%{transform:rotate(-28deg)}75%{transform:rotate(0)}85%{transform:rotate(-16deg)}}
+.swing{display:inline-block;transform-origin:top center;animation:swing 2.2s ease-in-out infinite}
+@keyframes swing{50%{transform:rotate(16deg)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+
+/* ===== 3. HEADER ===== */
+header{text-align:center;padding:10px 0 0}
+header .ic{font-size:clamp(2.2rem,8vw,3.6rem)}
+h1{display:inline-block;font-size:clamp(1.9rem,7.5vw,3.6rem);background:linear-gradient(90deg,var(--c4),var(--c2),var(--c3),var(--c1),var(--c5),var(--c4));background-size:300%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+header p{margin:2px 0 0;color:var(--mute)}
+.stripe{height:8px;border-radius:99px;margin-top:8px;background:linear-gradient(90deg,var(--c4),var(--c2),var(--c3),var(--c1),var(--c5),var(--c4));background-size:300%;animation:shine 5s linear infinite}
+
+/* ===== 4. CARDS / INPUTS ===== */
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px 18px;margin-top:18px}
+.card>h2{margin-bottom:6px}
+.fields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.fields label{display:grid;gap:3px;color:var(--mute);font-weight:800}
+.t,select{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-bottom:3px solid var(--c,var(--c1));border-radius:12px;padding:4px 10px;max-width:100%;transition:.15s}
+.t{width:100%}.t.in{width:auto;min-width:8em}
+.t:focus,select:focus{outline:3px solid color-mix(in srgb,var(--c,var(--c1)) 40%,transparent)}
+.ok{border-color:var(--good)!important;background:var(--okbg)!important}.bad{border-color:var(--bad)!important;background:var(--badbg)!important}
+
+/* ===== 5. STICKY BAR (progress runner + jump links) ===== */
+.bar{position:sticky;top:8px;z-index:30;background:#fff;border:2px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:8px 16px 8px;margin-top:16px}
+.row1{display:flex;align-items:center;gap:12px}
+.trk{position:relative;flex:1;height:12px;margin:12px 14px 4px 6px}
+.trk i{position:absolute;inset:0;border-radius:99px;background:var(--line)}
+#fill{position:absolute;left:0;top:0;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c3),var(--c1),var(--c5));transition:width .4s}
+#run{position:absolute;top:-17px;left:0;font-size:1.4rem;transform:translateX(-50%);transition:left .4s}
+#flag{position:absolute;right:-16px;top:-18px;font-size:1.3rem}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.jump a{text-decoration:none;color:var(--ink);font-size:.85rem;font-weight:800;border:2px solid var(--c);border-radius:999px;padding:0 10px;transition:.15s}
+.jump a:hover{background:var(--c);color:#fff;transform:translateY(-2px)}
+
+/* ===== 6. SUMMARY / MIND MAP ===== */
+.core{display:block;width:max-content;max-width:100%;margin:4px auto 0;background:var(--ink);color:#fff;font:600 1.25rem Fredoka;padding:10px 24px;border-radius:999px;position:relative;animation:pulse 2.5s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.core::after{content:"";position:absolute;left:50%;top:100%;width:4px;height:18px;background:var(--ink);transform:translateX(-50%)}
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px 12px;margin-top:20px}
+.br{display:block;text-decoration:none;color:var(--ink);border:3px solid var(--c);border-radius:18px;padding:9px 12px;position:relative;background:color-mix(in srgb,var(--c) 9%,#fff);transition:.2s}
+.br::before{content:"";position:absolute;left:50%;bottom:100%;width:4px;height:18px;background:var(--c);transform:translateX(-50%)}
+.br:hover{transform:translateY(-4px) rotate(-.8deg);box-shadow:var(--shadow)}.br b{font:600 1.05rem Fredoka;color:var(--c)}
+.leaves{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.leaves span{background:#fff;border:2px solid var(--c);border-radius:999px;padding:0 9px;font-size:.85rem;font-weight:800}
+.sums{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:16px}
+.sc{border:3px solid var(--c);border-radius:18px;background:color-mix(in srgb,var(--c) 7%,#fff);padding:4px 14px 12px;scroll-margin-top:120px;transition:.2s}
+.sc:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.sc summary{cursor:pointer;font:600 1.2rem Fredoka;color:var(--c);padding:6px 0}
+.srow b.l{display:block;margin-top:8px;color:var(--c)}.srow ul{margin:2px 0 0;padding-left:1.2em}
+.srow .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.srow .chips span{background:#fff;border:2px solid var(--c);border-radius:10px;padding:0 10px;font-weight:800}
+.r{color:var(--bad)}.g{color:var(--good)}
+.banner{margin-top:30px;text-align:center;font-size:clamp(1.5rem,5vw,2.2rem);color:var(--c5)}
+
+/* ===== 7. PRACTICE SECTIONS ===== */
+.sec{background:#fff;border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;margin-top:20px;scroll-margin-top:120px;--t:color-mix(in srgb,var(--c) 10%,#fff)}
+.sec>h2{background:var(--c);color:#fff;padding:12px 18px;font-size:1.4rem;display:flex;gap:10px;align-items:center}
+.sec>h2 .bob{font-size:1.8rem}.sec>h2 small{margin-left:auto;font:800 .85rem Nunito}
+.body{padding:4px 18px 18px}.part h3{color:var(--c);margin:16px 0 4px;font-size:1.15rem}.inst{margin:0 0 6px;color:var(--mute)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.bank span{background:#fff;border:2px dashed var(--c);border-radius:10px;padding:0 10px;font-weight:800}
+.items{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}.items.one{grid-template-columns:1fr}
+.q{background:var(--t);border-radius:14px;padding:8px 12px}.q.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fix{display:block;color:var(--bad);font-weight:800;font-size:.9rem}small.fix:empty{display:none}
+.ex{background:#fff;border-left:5px solid var(--c);border-radius:10px;padding:4px 12px;margin:4px 0 8px}
+.info{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;background:var(--t);border-radius:14px;padding:8px 14px;margin:6px 0}.info b{color:var(--c)}
+.opts{display:inline-block;border-radius:12px}.opts.ok{outline:2px solid var(--good)}.opts.bad{outline:2px solid var(--bad)}
+.opt{position:relative}.opt input{position:absolute;opacity:0}
+.opt span{display:inline-block;margin:2px;padding:0 12px;border:2px solid var(--c);border-radius:999px;background:#fff;cursor:pointer;transition:.15s}
+.opt span:hover{background:var(--t);transform:translateY(-1px)}.opt input:checked+span{background:var(--c);color:#fff;transform:scale(1.06)}
+.opt input:focus-visible+span{outline:3px solid var(--ink)}
+.dlg{display:grid;gap:8px}.bub{max-width:min(96%,600px);padding:8px 14px;border-radius:18px;background:var(--t);border:2px solid var(--c)}.bub.r2{justify-self:end;background:#fff}
+
+/* classification CHART */
+.pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;min-height:54px;border:2px dashed var(--c);border-radius:16px;background:var(--t)}
+.pool:empty::before{content:"✔ All words placed";color:var(--mute)}
+.scroll{overflow-x:auto;margin-top:6px}
+table.chart{width:100%;min-width:calc(var(--n)*140px);border-collapse:separate;border-spacing:6px;table-layout:fixed}
+.chart th{background:var(--c);color:#fff;border-radius:12px;padding:8px 6px;font:600 1.05rem Fredoka;cursor:pointer;transition:.15s}
+.chart th:hover{transform:translateY(-2px)}
+.chart td{height:130px;vertical-align:top;background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px;transition:.15s}
+.chart td:hover{background:var(--t);border-color:var(--c)}
+.cw{margin:3px;border:2px solid var(--c);background:#fff;border-radius:10px;padding:0 10px;font:800 .95rem Nunito;color:var(--ink);cursor:grab;transition:.15s;text-align:left}
+.cw:hover{transform:translateY(-2px)}.cw.sel{background:var(--c);color:#fff;transform:scale(1.1);animation:wig .5s infinite}
+@keyframes wig{50%{transform:scale(1.1) rotate(-3deg)}}
+.cw .fix{font-size:.75rem}
+
+/* ===== 8. ACTIONS / RESULT / TOAST ===== */
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.btn{font:700 1.05rem Fredoka;border:0;border-radius:999px;padding:12px 26px;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--c3),var(--c1));box-shadow:0 6px 16px rgba(60,80,200,.28);transition:.2s}
+.btn:hover{transform:translateY(-3px) scale(1.04)}.btn:disabled{opacity:.6;cursor:wait}
+.btn.save{background:linear-gradient(135deg,var(--c2),var(--c4))}.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+#result{text-align:center;animation:pop .5s}@keyframes pop{from{transform:scale(.85);opacity:0}}
+.ring{width:150px;height:150px;border-radius:50%;margin:6px auto;display:grid;place-items:center;background:conic-gradient(var(--good) calc(var(--p)*1%),var(--line) 0)}
+.ring b{width:112px;height:112px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 1.9rem Fredoka}
+#rmsg{font:600 1.5rem Fredoka}.brk{display:grid;gap:8px;text-align:left;max-width:460px;margin:12px auto}
+.brk div{display:grid;grid-template-columns:1fr auto;gap:2px 8px}.brk i{grid-column:1/-1;display:block;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.brk i b{display:block;height:100%;background:var(--c)}
+#toasts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;display:grid;gap:8px;width:min(92vw,440px)}
+.toast{padding:12px 18px;border-radius:16px;color:#fff;font-weight:800;box-shadow:var(--shadow);animation:slide2 .3s;background:var(--c1)}
+.toast.ok{background:var(--good)}.toast.err{background:var(--bad)}.toast.warn{background:var(--c2)}
+@keyframes slide2{from{transform:translateY(20px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.fl,.bar,.actions,.marquee,#toasts{display:none}.rv{opacity:1;transform:none}.sec{break-after:page;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="fl" id="fl" aria-hidden="true"></div>
+<div id="toasts" aria-live="polite"></div>
+<main>
+  <!-- HEADER -->
+  <header>
+    <span class="ic clap">🎬</span> <h1>ENGLISH REVIEW</h1> <span class="ic swing">🛍️</span>
+    <p>Entertainment • Shopping • Comparatives • Opinions • Film review</p>
+    <div class="stripe"></div>
+  </header>
+  <div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+  <!-- STUDENT INFO -->
+  <section class="card rv" id="student"><h2>🧑‍🎓 Student information</h2><div class="fields">
+    <label>Full Name<input class="t" id="name" autocomplete="name" placeholder="Write your full name"></label>
+    <label>Class / Grade<input class="t" id="klass" placeholder="e.g. 7A"></label>
+    <label>Date<input class="t" id="date" type="date"></label>
+    <label>School (optional)<input class="t" id="school" placeholder="School name"></label></div></section>
+
+  <!-- PROGRESS + JUMP LINKS -->
+  <div class="bar"><div class="row1"><div class="trk"><i></i><u id="fill"></u><span id="run">🏃</span><span id="flag">🏁</span></div><b id="cnt">0 / 0</b></div>
+    <nav class="jump" id="jump"></nav></div>
+
+  <div id="pages"></div>
+
+  <!-- ACTIONS -->
+  <div class="actions">
+    <button class="btn save" id="save">☁️ Save to Google Sheets</button>
+  </div>
+  <section class="card" id="result" hidden>
+    <div class="ring" id="ring"><b id="rscore"></b></div>
+    <div id="rmsg"></div><p id="rsub" style="color:var(--mute);margin:4px 0"></p><div class="brk" id="brk"></div>
+  </section>
+</main>
+
+<script>
+/* =====================================================================
+   CONFIGURATION – paste your Google Apps Script Web App URL here
+   (the Apps Script code is at the very bottom of this file)
+   ===================================================================== */
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbxmnKPNxvPzbtt4ptqNj4qWYb3zruVz9KzAMq3-P2U5pnGwKuObd6xWrmzl66zB_M5vEA/exec';
+const STORE='eng-review-films-v1';
+
+/* ===== DATA: Part 1 – lesson summary ===== */
+const SUM=[
+ {id:'sv',e:'🎬',t:'Vocabulary',c:'--c1',leaves:['Entertainment','Shopping','Accessories'],rows:[
+  ['🎭 Entertainment',['🎭 Playwright','👥 Audience','🎬 Director','🦸 Character','🎞️ Documentary'],1],
+  ['🛍️ Shopping',['🧶 Sweater','👕 T-shirt','🧥 Coat'],1],['💎 Accessories',['💎 Earrings','🔗 Belt'],1]]},
+ {id:'sg',e:'⚖️',t:'Grammar: Comparatives',c:'--c2',leaves:['short + er','more + long','good → better'],rows:[
+  ['One syllable (short)',['cheap → cheap<b class="r">er</b>','nice → nic<b class="r">er</b>','big → bigg<b class="r">er</b>']],
+  ['Two syllables or more (long)',['expensive → <b class="g">more</b> expensive','comfortable → <b class="g">more</b> comfortable']],
+  ['Irregular form',['good → better']],
+  ['📌 Rules',['Short adjective: adjective + “<b class="r">-er</b>”','Long adjective: “<b class="r">more</b>” + adjective']]]},
+ {id:'sf',e:'💬',t:'Functions',c:'--c3',leaves:['Opinions','Prices','Likes / dislikes','Inviting'],rows:[
+  ['❓ Asking for opinions',['What do you think of …?','What’s your opinion about …?','Do you like …?','How do you like ……?']],
+  ['💭 Giving opinions',['I’m not sure','I think …','I think so ….','In my opinion']],
+  ['💰 Asking about prices',['How much are those?','How much do they cost?']],
+  ['😍 Expressing likes',['I really love','That sounds great','I like it very much.']],
+  ['😒 Expressing dislikes',['I don’t like','I can’t bear','I can’t stand']],
+  ['🎟️ Inviting',['Would you like to go?','Let’s go ….']]]},
+ {id:'sw',e:'✍️',t:'Writing: Film review',c:'--c4',leaves:['Title','Type','Director','Hero','Story','Opinion'],rows:[
+  ['Title of the film',['<i>The Lion King</i>']],['Type of the film',['Animated film']],['The director',['Roger Allers and Rob Minkoff']],['The hero’s name',['Simba']],
+  ['The story',['a young lion prince whose uncle Scar causes his father’s death. Feeling guilty, Simba runs away but later returns as an adult to defeat Scar and become king of the Pride Lands']],
+  ['Duration',['1 hour and 28 minutes']],['Opinion',['it is one of the most interesting and enjoyable films I have ever watched. I like it because it is exciting, emotional…']]]}
+];
+/* ===== DATA: Part 2 – practice (classify | fill | choice | fix | dialog | para) ===== */
+const C3=['Entertainment','Shopping','Accessories'];
+const SECS=[
+ {id:'S1',e:'🎬',c:'--c1',t:'Practice 1. Vocabulary',parts:[
+  {id:'V1',t:'Exercise 1: Classify the words in the correct column.',type:'classify',cats:C3,
+   items:[['Belt',2],['Director',0],['Coat',1],['Earrings',2],['Character',0],['Sweater',1],['Audience',0],['T-shirt',1],['Playwright',0],['Documentary',0]]},
+  {id:'V2',t:'Exercise 2: Complete the sentences with the appropriate words.',type:'fill',bank:['audience','director','earrings','documentary','sweater'],
+   items:[['1. A {} is a person who makes a film.',['director']],['2. I watched a {} about wild animals.',['documentary']],['3. The {} enjoyed the film very much.',['audience']],
+          ['4. My sister bought beautiful {} yesterday.',['earrings']],['5. It is cold today. I need to wear a warm {}.',['sweater']]]}]},
+ {id:'S2',e:'⚖️',c:'--c2',t:'Practice 2. Grammar: Comparatives',parts:[
+  {id:'G1',t:'Exercise 1: Choose the correct answer.',type:'choice',items:[
+   ['1. A documentary is usually {} than a cartoon.',['more informative','informativer'],'more informative'],['2. This coat is {} than that one.',['cheaper','more cheap'],'cheaper'],
+   ['3. My new sweater is {} than my old one.',['more comfortable','comfortabler'],'more comfortable'],['4. This film is {} than the previous one.',['better','gooder'],'better'],
+   ['5. A T-shirt is {} than a coat.',['lighter','more light'],'lighter'],['6. This belt is {} than that one.',['bigger','more big'],'bigger']]},
+  {id:'G2',t:'Exercise 2: Complete with the comparative form of the adjectives in brackets.',type:'fill',items:[
+   ['1. This film is {} than that one. (interesting)',['more interesting']],['2. A coat is {} than a T-shirt. (expensive)',['more expensive']],
+   ['3. My new shoes are {} than my old ones. (cheap)',['cheaper']],['4. This film is {} than the last one. (good)',['better']],
+   ['5. A documentary is {} than a comedy. (serious)',['more serious']],['6. This sweater is {} than that one. (comfortable)',['more comfortable']]]},
+  {id:'G3',t:'Exercise 3: Compare the two items using the adjectives in brackets.',type:'fix',ex:'Example: A coat / a T-shirt (expensive) → A coat is more expensive than a T-shirt.',items:[
+   ['1. A documentary / a cartoon (interesting)',['A documentary is more interesting than a cartoon.']],['2. A belt / a coat (cheap)',['A belt is cheaper than a coat.']],
+   ['3. Film A / Film B (good)',['Film A is better than Film B.']],['4. A sweater / a T-shirt (comfortable)',['A sweater is more comfortable than a T-shirt.']]]}]},
+ {id:'S3',e:'💬',c:'--c3',t:'Practice 3. Functions',parts:[
+  {id:'F1',t:'Exercise 1: Classify the following expressions in the correct column.',type:'classify',
+   cats:['Asking for opinions','Giving opinions','Expressing dislikes','Inviting','Asking about prices'],
+   items:[['I think it’s excellent.',1],['How much are these earrings?',4],['I can’t stand horror films.',2],['What do you think of this film?',0],['Would you like to go to the cinema?',3]]},
+  {id:'F2',t:'Exercise 2: Complete the dialogues with the appropriate expressions from the box.',type:'dialog',
+   bank:['Yes, I’d love to.','I think it’s beautiful.','What do you think of','They are 150 DH.','I can’t stand them.'],lines:[
+   ['A','1. {} this film?','What do you think of'],['B','I think it’s fantastic.'],
+   ['A','2. Would you like to go shopping with me?'],['B','{}','Yes, I’d love to.'],
+   ['A','3. What do you think of this coat?'],['B','{}','I think it’s beautiful.'],
+   ['A','4. How much are these earrings?'],['B','{}','They are 150 DH.'],
+   ['A','5. Do you like horror films?'],['B','No, {}','I can’t stand them.']]}]},
+ {id:'S4',e:'✍️',c:'--c4',t:'Practice 4. Writing a film review',parts:[
+  {id:'W1',t:'Exercise 1: Read the information and complete the sentences.',type:'fill',
+   info:[['Title','The Lion King'],['Type','Animated film'],['Director','Roger Allers and Rob Minkoff'],['Hero','Simba'],['Duration','1 hour and 28 minutes'],['Opinion','Interesting, enjoyable and exciting']],
+   items:[['1. The title of the film is {}',['The Lion King','Lion King']],['2. It is a/an {} film.',['animated']],['3. The directors are {}',['Roger Allers and Rob Minkoff']],
+          ['4. The hero’s name is {}',['Simba']],['5. The film lasts {}',{any:[['1','hour','28'],['one','hour','28']],show:'1 hour and 28 minutes'}],
+          ['6. In my opinion, the film is {}',{any:[['interesting'],['enjoyable'],['exciting']],show:'interesting, enjoyable and exciting'}]]},
+  {id:'W2',t:'Exercise 2: Complete the film review using the information in the box.',type:'para',
+   bank:['Simba','animated','The Lion King','Roger Allers and Rob Minkoff','exciting'],
+   text:'My favourite film is {}. It is an {} film directed by {}. The hero’s name is {}. I like this film because it is very {}.',
+   ans:[['The Lion King'],['animated'],['Roger Allers and Rob Minkoff'],['Simba'],['exciting']]}]}
+];
+const END=[[90,'Outstanding! You’re a superstar! 🏆🌟'],[70,'Great job! Well done! 🎉'],[50,'Good effort! Keep practising! 💪'],[0,'Don’t give up! Review Part 1 and retry 📚']];
+const pick=n=>[...END].reverse().find(([m])=>n>=m)[1];
+
+
+
+/* ===== HELPERS ===== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const REG=[],ST={},SEL={},PM={};          // ST = chart placements, SEL = selected word, PM = chart parts
+const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+function okText(v,a){v=norm(v);if(!v)return false;return Array.isArray(a)?a.some(x=>norm(x)===v):a.any.some(s=>s.every(k=>v.includes(k)))}
+function get(id){if(ST[id]!==undefined)return ST[id];const e=$(`[data-id="${id}"]`);if(!e)return'';
+  if(/^(INPUT|SELECT)$/.test(e.tagName))return e.value.trim();const c=$('input:checked',e);return c?c.value:''}
+function put(id,v){const e=$(`[data-id="${id}"]`);if(!e||v==null)return;
+  if(/^(INPUT|SELECT)$/.test(e.tagName))e.value=v;else $$('input',e).forEach(i=>i.checked=i.value===v)}
+const mk=(sec,p,i,kind,ans,show,label,cats)=>{const id=p.id+'_'+i;
+  REG.push({id,sec,kind,ans,show,cats,key:`${p.id}.${i+1} ${String(label).replace(/\{\}/g,'__').replace(/<[^>]+>/g,'').slice(0,30)}`});return id};
+const fx=id=>`<small class="fix" data-fix="${id}"></small>`;
+const sel=(id,o)=>`<select data-id="${id}"><option value="">— choose —</option>${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`;
+const inp=(id,cls='in')=>`<input class="t ${cls}" data-id="${id}" autocomplete="off" spellcheck="false">${fx(id)}`;
+const shw=a=>Array.isArray(a)?a[0]:a.show;
+function toast(m,t=''){const d=document.createElement('div');d.className='toast '+t;d.textContent=m;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3500)}
+function party(big){if(typeof confetti!=='function')return;confetti({particleCount:big?200:80,spread:80,origin:{y:.6},disableForReducedMotion:true});
+  if(big)setTimeout(()=>{confetti({particleCount:90,angle:60,spread:70,origin:{x:0}});confetti({particleCount:90,angle:120,spread:70,origin:{x:1}})},250)}
+
+/* ===== CLASSIFICATION CHART (tap a word, tap a column – or drag) ===== */
+function drawCL(p){
+  const box=$('#cl-'+p.id),chip=(i,w)=>{const id=p.id+'_'+i;
+    return `<button type="button" class="cw ${SEL[p.id]===id?'sel':''}" draggable="true" data-id="${id}">${w}${fx(id)}</button>`};
+  $('.pool',box).innerHTML=p.items.map(([w],i)=>ST[p.id+'_'+i]===undefined?chip(i,w):'').join('');
+  $$('td',box).forEach(td=>td.innerHTML=p.items.map(([w],i)=>ST[p.id+'_'+i]===td.dataset.cat?chip(i,w):'').join(''));
+}
+function place(pid,id,cat){if(cat==null)delete ST[id];else ST[id]=cat;SEL[pid]=null;drawCL(PM[pid]);persist();update()}
+document.addEventListener('click',e=>{
+  const box=e.target.closest('.chartwrap');if(!box)return;const pid=box.dataset.p,c=e.target.closest('.cw'),cell=e.target.closest('[data-cat]');
+  if(c){const id=c.dataset.id;if(ST[id]!==undefined)return place(pid,id,null);SEL[pid]=SEL[pid]===id?null:id;return drawCL(PM[pid])}
+  if(cell&&SEL[pid])place(pid,SEL[pid],cell.dataset.cat)});
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.cw');if(c)e.dataTransfer.setData('text/plain',c.dataset.id)});
+document.addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('.chartwrap'))e.preventDefault()});
+document.addEventListener('drop',e=>{const box=e.target.closest&&e.target.closest('.chartwrap');if(!box)return;e.preventDefault();
+  const id=e.dataTransfer.getData('text/plain'),cell=e.target.closest('[data-cat]');if(id&&id.startsWith(box.dataset.p+'_'))place(box.dataset.p,id,cell?cell.dataset.cat:null)});
+
+/* ===== RENDER ===== */
+const R={
+ classify:(s,p)=>{PM[p.id]=p;p.items.forEach(([w,c],i)=>mk(s.id,p,i,'exact',String(c),p.cats[c],w,p.cats));
+   return `<div class="chartwrap" id="cl-${p.id}" data-p="${p.id}"><p class="inst">👆 Tap a word, then tap its column (or drag it). Tap a placed word to take it back.</p>
+   <div class="pool"></div><div class="scroll"><table class="chart" style="--n:${p.cats.length}"><thead><tr>${p.cats.map((c,k)=>`<th data-cat="${k}">${c}</th>`).join('')}</tr></thead>
+   <tbody><tr>${p.cats.map((c,k)=>`<td data-cat="${k}"></td>`).join('')}</tr></tbody></table></div></div>`},
+ fill:(s,p)=>p.items.map(([t,a],i)=>`<div class="q">${t.replace('{}',()=>inp(mk(s.id,p,i,'text',a,shw(a),t)))}</div>`).join(''),
+ choice:(s,p)=>p.items.map(([t,o,ok],i)=>{const id=mk(s.id,p,i,'exact',ok,ok,t);
+   const g=`<span class="opts" data-id="${id}">${o.map(x=>`<label class="opt"><input type="radio" name="${id}" value="${x}"><span>${x}</span></label>`).join('')}</span>${fx(id)}`;
+   return `<div class="q">${t.replace('{}',()=>g)}</div>`}).join(''),
+ fix:(s,p)=>p.items.map(([t,a],i)=>`<div class="q"><div>${t}</div>${inp(mk(s.id,p,i,'text',a,a[0],t),'')}</div>`).join(''),
+ dialog:(s,p)=>`<div class="dlg">${p.lines.map(([w,t,a],i)=>{
+   const h=a?t.replace('{}',()=>sel(mk(s.id,p,i,'exact',a,a,t),p.bank.map(b=>[b,b]))+fx(p.id+'_'+i)):t;
+   return `<div class="bub ${w==='B'?'r2':''}"><b>${w}:</b> ${h}</div>`}).join('')}</div>`,
+ para:(s,p)=>{let j=0;return `<div class="q" style="line-height:2.3">${p.text.replace(/\{\}/g,()=>{const k=j++;return inp(mk(s.id,{id:p.id},k,'text',p.ans[k],p.ans[k][0],'blank '+(k+1)))})}</div>`}
+};
+function render(){
+  let h=`<section class="card rv" id="sum"><h2>🧠 Part 1: Lesson summary – tap a branch</h2><div class="core">📘 English Review</div>
+    <div class="branches">${SUM.map(s=>`<a class="br" href="#${s.id}" style="--c:var(${s.c})"><b><span class="bob">${s.e}</span> ${s.t}</b><div class="leaves">${s.leaves.map(l=>`<span>${l}</span>`).join('')}</div></a>`).join('')}</div>
+    <div class="sums">${SUM.map(s=>`<details class="sc" id="${s.id}" open style="--c:var(${s.c})"><summary>${s.e} ${s.t}</summary>${s.rows.map(([l,ls,ch])=>
+      `<div class="srow"><b class="l">${l}</b>${ch?`<div class="chips">${ls.map(x=>`<span>${x}</span>`).join('')}</div>`:`<ul>${ls.map(x=>`<li>${x}</li>`).join('')}</ul>`}</div>`).join('')}</details>`).join('')}</div></section>
+    <h2 class="banner rv">✏️ Part 2: Practice 🚀</h2>`;
+  SECS.forEach(s=>{h+=`<section class="sec rv" id="${s.id}" style="--c:var(${s.c})"><h2><span class="bob">${s.e}</span>${s.t}<small id="pts-${s.id}"></small></h2><div class="body">
+    ${s.parts.map(p=>`<div class="part"><h3>${p.t}</h3>${p.ex?`<div class="ex">${p.ex}</div>`:''}
+      ${p.info?`<div class="info">${p.info.map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('')}</div>`:''}
+      ${p.bank?`<div class="bank">${p.bank.map(b=>`<span>${b}</span>`).join('')}</div>`:''}
+      <div class="items ${['dialog','para','classify'].includes(p.type)?'one':''}">${R[p.type](s,p)}</div></div>`).join('')}</div></section>`});
+  $('#pages').innerHTML=h;
+  SECS.forEach(s=>$('#pts-'+s.id).textContent=REG.filter(r=>r.sec===s.id).length+' points');
+  Object.values(PM).forEach(drawCL);
+  $('#jump').innerHTML=[['sum','📚 Summary','--ink'],...SECS.map(s=>[s.id,s.e+' '+s.t.split('. ')[1].split(':')[0],s.c])].map(([i,t,c])=>`<a href="#${i}" style="--c:var(${c})">${t}</a>`).join('');
+  $$('.br').forEach(a=>a.addEventListener('click',()=>{const d=$(a.getAttribute('href'));if(d)d.open=true}));
+}
+
+/* ===== PROGRESS, CHECK, SAVE ===== */
+function update(){const n=REG.filter(r=>get(r.id)!=='').length,pct=n/REG.length*100;
+  $('#fill').style.width=pct+'%';$('#run').style.left=pct+'%';$('#cnt').textContent=n+' / '+REG.length}
+function grade(show){const per={};
+  REG.forEach(r=>{const v=get(r.id),ok=r.kind==='exact'?v===r.ans:okText(v,r.ans);(per[r.sec]=per[r.sec]||{s:0,t:0}).t++;if(ok)per[r.sec].s++;
+    if(show){const e=$(`[data-id="${r.id}"]`);e.classList.remove('ok','bad');e.classList.add(ok?'ok':'bad');$(`[data-fix="${r.id}"]`).textContent=ok?'':'✔ '+r.show}});
+  let s=0,t=0;SECS.forEach(x=>{s+=per[x.id].s;t+=per[x.id].t});return{per,s,t,pct:Math.round(s/t*100)}}
+function check(){
+  const g=grade(true);$('#result').hidden=false;$('#ring').style.setProperty('--p',g.pct);$('#rscore').textContent=g.s+'/'+g.t;$('#rmsg').textContent=pick(g.pct);
+  const nm=$('#name').value.trim();$('#rsub').textContent=`${nm?nm+' – ':''}${g.pct}% · Wrong answers show the correct one in red.`;
+  $('#brk').innerHTML=SECS.map(x=>`<div style="--c:var(${x.c})"><span>${x.e} ${x.t}</span><b>${g.per[x.id].s} / ${g.per[x.id].t}</b><i><b style="width:${g.per[x.id].s/g.per[x.id].t*100}%"></b></i></div>`).join('');
+  party(g.pct>=70);toast(`🎉 Score: ${g.s} / ${g.t}`,'ok');$('#result').scrollIntoView({behavior:'smooth',block:'center'});
+}
+async function save(){
+  const name=$('#name').value.trim();
+  if(!name){toast('✏️ Please write your full name first.','warn');$('#student').scrollIntoView({behavior:'smooth'});$('#name').focus();return}
+  const g=grade(false),answers={};
+  REG.forEach(r=>{const v=get(r.id);answers[r.key]=r.cats?(r.cats[v]||''):v});
+  const payload={timestamp:new Date().toISOString(),name,klass:$('#klass').value.trim(),date:$('#date').value,school:$('#school').value.trim(),score:g.s,total:g.t,percent:g.pct,answers};
+  if(SCRIPT_URL.includes('PASTE_YOUR')){toast('⚠️ Teacher: paste your Apps Script URL in the code. Answers copied instead.','warn');
+    try{await navigator.clipboard.writeText(JSON.stringify(payload,null,2))}catch(e){}return}
+  const b=$('#save');b.disabled=true;b.textContent='⏳ Saving…';
+  try{ // text/plain + no-cors avoids the preflight request that Apps Script cannot answer
+    await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+    toast('📨 Submission request sent. Please verify the row in Google Sheets.','warn');party(false)
+  }catch(e){toast('❌ Could not save. Check the internet and the Apps Script URL.','err')}
+  finally{b.disabled=false;b.textContent='☁️ Save to Google Sheets'}
+}
+let timer;function persist(){clearTimeout(timer);timer=setTimeout(()=>{try{localStorage.setItem(STORE,JSON.stringify({
+  s:{name:$('#name').value,klass:$('#klass').value,date:$('#date').value,school:$('#school').value},v:Object.fromEntries(REG.map(r=>[r.id,get(r.id)])),st:ST}))}catch(e){}},300)}
+function restore(){try{const d=JSON.parse(localStorage.getItem(STORE)||'null');if(!d)return;Object.assign(ST,d.st||{});
+  Object.entries(d.s).forEach(([k,v])=>$('#'+k).value=v);REG.forEach(r=>{if(ST[r.id]===undefined)put(r.id,d.v[r.id])});Object.values(PM).forEach(drawCL)}catch(e){}}
+function retry(){if(!confirm('Erase all answers and start over?'))return;
+  Object.keys(ST).forEach(k=>delete ST[k]);$$('input,select').forEach(e=>{if(e.type==='radio')e.checked=false;else if(!['name','klass','date','school'].includes(e.id))e.value=''});
+  $$('.ok,.bad').forEach(e=>e.classList.remove('ok','bad'));$$('.fix').forEach(e=>e.textContent='');Object.values(PM).forEach(drawCL);
+  $('#result').hidden=true;try{localStorage.removeItem(STORE)}catch(e){}update();toast('🔄 Fresh start!');scrollTo({top:0,behavior:'smooth'})}
+function edited(e){const t=e.target.closest&&e.target.closest('[data-id]');
+  if(t){t.classList.remove('ok','bad');const f=$(`[data-fix="${t.dataset.id}"]`);if(f)f.textContent=''}persist();update()}
+
+/* ===== INIT + ANIMATIONS ===== */
+const EM=['🎬','🍿','🎭','🧥','👕','🧶','💎','⭐','🛍️','🎟️','🎞️','✨'];
+$('#fl').innerHTML=Array.from({length:22},()=>`<span style="left:${Math.random()*100}%;font-size:${18+Math.random()*26}px;animation-duration:${16+Math.random()*20}s;animation-delay:-${Math.random()*30}s">${EM[Math.floor(Math.random()*EM.length)]}</span>`).join('');
+$('#mq').innerHTML=(EM.join('  ')+'  ').repeat(6);
+render();$('#date').value=new Date().toISOString().slice(0,10);restore();update();
+document.addEventListener('input',edited);document.addEventListener('change',edited);
+$('#save').onclick=save;
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.05});$$('.rv').forEach(e=>io.observe(e))}
+else $$('.rv').forEach(e=>e.classList.add('in'));
+
+/* =====================================================================
+   GOOGLE SHEETS + GITHUB – SETUP
+   GitHub: put this file in a repository as index.html, then Settings > Pages >
+           Deploy from branch (main, root). Share the https://USERNAME.github.io/REPO/ link.
+   Sheets: 1. Create a Google Sheet, then Extensions > Apps Script.
+           2. Delete the default code, paste the code below, Save.
+           3. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
+           4. Authorise, copy the Web app URL (ends with /exec) and paste it in SCRIPT_URL above.
+           5. After any code change: Deploy > Manage deployments > Edit > New version.
+   Every student creates one new row in a tab called "Answers".
+
+   function doPost(e) {
+     var lock = LockService.getScriptLock();
+     lock.waitLock(20000);                      // avoids clashes when many students save together
+     try {
+       var d = JSON.parse(e.postData.contents);
+       var sh = SpreadsheetApp.getActiveSpreadsheet();
+       sh = sh.getSheetByName('Answers') || sh.insertSheet('Answers');
+       var fixed = ['Timestamp','Full Name','Class / Grade','Date','School','Score','Total','Percent'];
+       var header = sh.getLastColumn() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0] : fixed.slice();
+       var answers = d.answers || {};
+       Object.keys(answers).forEach(function (k) { if (header.indexOf(k) < 0) header.push(k); });
+       sh.getRange(1, 1, 1, header.length).setValues([header]).setFontWeight('bold');
+       var base = { 'Timestamp': new Date(), 'Full Name': d.name, 'Class / Grade': d.klass, 'Date': d.date,
+                    'School': d.school, 'Score': d.score, 'Total': d.total, 'Percent': d.percent };
+       sh.appendRow(header.map(function (h) { return h in base ? base[h] : (answers[h] || ''); }));
+       return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+     } catch (err) {
+       return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) })).setMimeType(ContentService.MimeType.JSON);
+     } finally {
+       lock.releaseLock();
+     }
+   }
+   function doGet() { return ContentService.createTextOutput('Worksheet receiver is running ✅'); }
+   ===================================================================== */
+</script>
+</body>
+</html>
